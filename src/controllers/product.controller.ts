@@ -143,3 +143,47 @@ export const getProductBySlug = async (
     next(err);
   }
 };
+
+export const updateProductStock = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
+  try {
+    const id = String(req.params.id);
+    const { stock, price, isFeatured, isMegaDeal, isBestSeller } = req.body;
+
+    const updated = await prisma.product.update({
+      where: { id },
+      data: {
+        ...(stock !== undefined && { stock: Math.max(0, Number(stock)) }),
+        ...(price !== undefined && { price: Math.max(0, Number(price)) }),
+        ...(isFeatured !== undefined && { isFeatured: Boolean(isFeatured) }),
+        ...(isMegaDeal !== undefined && { isMegaDeal: Boolean(isMegaDeal) }),
+        ...(isBestSeller !== undefined && { isBestSeller: Boolean(isBestSeller) }),
+      },
+    });
+
+    res.json({
+      success: true,
+      message: "Product updated successfully.",
+      data: updated,
+    });
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const deleteProduct = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
+  try {
+    const id = String(req.params.id);
+    await prisma.product.delete({ where: { id } });
+    res.json({ success: true, message: "Product deleted successfully." });
+  } catch (err) {
+    next(err);
+  }
+};
