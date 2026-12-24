@@ -17,40 +17,11 @@ pnpm-debug.log*
 .DS_Store
 Thumbs.db
 
-config.bat
-
-api.js
-director.js
-
-.env*.local
-.env.development.local
-.env.test.local
-.env.production.local
-*.env
-
-*.orc
-*.eot
-
-run.bat
-git.txt
-myGit.txt
-AGENTS.md
-CLAUDE.md
-.agent*
-.cloud*
-
-public/fonts/
-
 # Environment variables & secrets (added by GitHub Guardian)
+*.env
 !.env.example
 !.env.sample
 .envrc
 .venv/
 venv/
-
-
-
-
-# VS Code
-*.orc
-
+config.bat
