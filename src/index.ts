@@ -6,11 +6,9 @@ const app = createApp();
 
 const server = app.listen(ENV.PORT, () => {
   console.log(`
-=====================================================
 🚀 eShopBD Server running on: http://localhost:${ENV.PORT}
 📡 Environment: ${ENV.NODE_ENV}
 🩺 Health Check: http://localhost:${ENV.PORT}/api/health
-=====================================================
   `);
 });
 
